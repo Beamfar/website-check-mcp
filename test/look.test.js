@@ -80,15 +80,15 @@ test('a name that leads into the network of this computer is not opened, and its
 
 test('what lies in the network of this computer is not opened, though its address looks public', async () => {
   const nets = () => ({ lo: [{ address: '::1', cidr: '::1/128', family: 'IPv6', internal: true }, { address: '127.0.0.1', cidr: '127.0.0.1/8', family: 'IPv4', internal: true }],
-    wlan: [{ address: '2a02:2f0a:1:2::77', cidr: '2a02:2f0a:1:2::77/128', family: 'IPv6', internal: false }, { address: '5.2.200.10', cidr: '5.2.200.10/29', family: 'IPv4', internal: false }] });
+    wlan: [{ address: '2606:2800:1:2::77', cidr: '2606:2800:1:2::77/128', family: 'IPv6', internal: false }, { address: '1.2.3.10', cidr: '1.2.3.10/29', family: 'IPv4', internal: false }] });
   const get = async (address, seen = sees({ status: 200 })) => [await look(at('example.com'), { find: async () => [{ address, family: address.includes(':') ? 6 : 4 }], open: seen.open, nets }), seen.asked.length];
-  for (const address of ['2a02:2f0a:1:2::1', '2a02:2f0a:1:2::77', '5.2.200.9']) {
+  for (const address of ['2606:2800:1:2::1', '2606:2800:1:2::77', '1.2.3.9']) {
     const [got, asked] = await get(address);
     assert.deepEqual([got.state, got.why, asked], ['private', 'private', 0], address);
     assert.ok(!got.says.includes(address));
   }
-  for (const address of ['2a02:2f0a:1:3::1', '5.2.200.17', '93.184.215.14']) assert.equal((await get(address))[0].state, 'up', address);
-  const led = sees({ status: 302, headers: { location: 'http://[2a02:2f0a:1:2::1]/cgi-bin/?write=1' } }, { status: 200 });
+  for (const address of ['2606:2800:1:3::1', '1.2.3.17', '93.184.215.14']) assert.equal((await get(address))[0].state, 'up', address);
+  const led = sees({ status: 302, headers: { location: 'http://[2606:2800:1:2::1]/cgi-bin/?write=1' } }, { status: 200 });
   assert.equal((await look(at('example.com'), { find: async () => PUBLIC, open: led.open, nets })).state, 'private');
   assert.equal(led.asked.length, 1);
 });
