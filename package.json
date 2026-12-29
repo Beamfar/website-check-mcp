@@ -1,0 +1,26 @@
+{
+  "name": "beamfar-website-check-mcp",
+  "version": "1.0.0",
+  "description": "MCP server: is a website down for everyone, or only for you? Looks from your computer and from a server elsewhere at once. SSL, DNS, e-mail records, headers. No account, no key.",
+  "license": "MIT",
+  "author": "Beamfar (https://beamfar.com)",
+  "homepage": "https://github.com/Beamfar/website-check-mcp#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Beamfar/website-check-mcp.git"
+  },
+  "bugs": "https://github.com/Beamfar/website-check-mcp/issues",
+  "keywords": ["mcp", "mcp-server", "modelcontextprotocol", "uptime", "is-it-down", "website-monitoring", "ssl", "dns", "dmarc", "claude"],
+  "type": "module",
+  "bin": {
+    "beamfar-website-check-mcp": "server/index.js"
+  },
+  "files": ["server", "icon.png", "manifest.json", "SECURITY.md"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test"
+  }
+}

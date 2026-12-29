@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.3.schema.json",
+  "manifest_version": "0.3",
+  "name": "beamfar-website-check",
+  "display_name": "Website Check: down for everyone, or only here?",
+  "version": "1.0.0",
+  "description": "Ask whether a website is down for everyone or only for you. Looks from your computer and from a server elsewhere at the same time. No account, no key.",
+  "long_description": "When a site does not open, the first question is whose trouble it is. This extension opens the address from your own computer and from a server elsewhere at the same moment, and says which of the two has the trouble and what to try next.\n\nIt also answers when a certificate or a domain name expires, where a name points, whether SPF, DKIM and DMARC are set up, whether search engines may show a page, and which security headers a site sends.\n\nThe address you ask about goes to api.beamfar.com for that one check and is not stored there. Private and internal addresses are never opened. Everything only reads.",
+  "author": {
+    "name": "Beamfar",
+    "url": "https://beamfar.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Beamfar/website-check-mcp"
+  },
+  "homepage": "https://github.com/Beamfar/website-check-mcp",
+  "documentation": "https://github.com/Beamfar/website-check-mcp#readme",
+  "support": "https://github.com/Beamfar/website-check-mcp/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"]
+    }
+  },
+  "tools": [
+    { "name": "is_it_down_for_everyone", "description": "Is a website down for everyone, or only for this computer?" },
+    { "name": "check_website", "description": "One page checked for the usual problems: answer, certificate, DNS, search engines, end of the domain" },
+    { "name": "check_ssl_certificate", "description": "Whether the certificate is accepted, and when it expires" },
+    { "name": "check_domain_expiry", "description": "When the registration of a domain name ends" },
+    { "name": "check_dns_records", "description": "Where a name points: addresses, name servers, mail servers" },
+    { "name": "check_email_dns", "description": "SPF, DKIM, DMARC and the other records that protect e-mail" },
+    { "name": "check_search_visibility", "description": "Whether search engines may show a page" },
+    { "name": "check_security_headers", "description": "The security headers that a page sends, and which are missing" }
+  ],
+  "tools_generated": false,
+  "keywords": ["is it down", "uptime", "website", "ssl", "dns", "dmarc"],
+  "license": "MIT",
+  "privacy_policies": ["https://beamfar.com/legal/privacy"],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

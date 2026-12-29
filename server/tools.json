@@ -1,0 +1,218 @@
+[
+  {
+    "name": "is_it_down_for_everyone",
+    "title": "Down for everyone, or only here?",
+    "description": "Find out whether a public website is down for everyone or only for this computer.\nReturns: what this computer gets when it opens the address (with its own DNS and network), what one server elsewhere gets at the same moment, which of the two has the trouble, and what to try next.\nUse when the user asks if a site is down, offline, slow or unreachable, or if it is only them. Do not use for past outages or uptime (there is no history), for private or internal addresses (they are never opened), or to look at everything at once (use check_website).\nBehavior: one look from this computer and one from the server, both at once, up to 35 seconds; one site is opened from here at most 10 times a minute, all together 60 times. The page itself is not read here.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The public web address to check, for example example.com or https://example.com/shop. Whatever follows a question mark is left out.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Down for everyone, or only here?"
+    }
+  },
+  {
+    "name": "check_website",
+    "title": "Check a website",
+    "description": "Check one page of a public website for the usual problems in one call.\nReturns: whether it answers and how fast, redirects, the SSL certificate and its end date, the DNS records, whether search engines may show the page (noindex, robots.txt, canonical), and when the domain name expires.\nUse when the user asks for a general check of a site or what is wrong with it. Do not use for a single question (the other tools answer with less text), for security headers (use check_security_headers) or for e-mail records (use check_email_dns).\nBehavior: one live check of the given page from one server, up to 15 seconds. The other pages of the site are not opened.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The public web address to check, for example example.com or https://example.com/shop. Whatever follows a question mark is left out.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Check a website"
+    }
+  },
+  {
+    "name": "check_ssl_certificate",
+    "title": "Check an SSL certificate",
+    "description": "Check the SSL/TLS certificate of a public website.\nReturns: whether browsers accept the certificate, its end date and the days left, who issued it and for which name, the protocol version, and whether the server still accepts the old TLS 1.0 and 1.1.\nUse when the user asks if a certificate is valid, when it expires, or why a browser warns about the connection. Do not use for the end date of the domain name (use check_domain_expiry).\nBehavior: one live connection from one server, up to 15 seconds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The public web address to check, for example example.com or https://example.com/shop. Whatever follows a question mark is left out.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Check an SSL certificate"
+    }
+  },
+  {
+    "name": "check_domain_expiry",
+    "title": "When does a domain name expire?",
+    "description": "Look up when the registration of a domain name ends.\nReturns: the end date and the days left, from the public record of the registry (RDAP). Some domain endings have no such record; the answer then says that the date was not read.\nUse when the user asks when a domain expires or whether it has expired. Do not use to find the owner of a domain, to see if a name is free to register, or for the SSL certificate (use check_ssl_certificate).\nBehavior: asks the registry once. The website itself is not opened.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The domain name, for example example.com. A whole web address works too: its host name is used.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "When does a domain name expire?"
+    }
+  },
+  {
+    "name": "check_dns_records",
+    "title": "Look up DNS records",
+    "description": "Look up the public DNS records of a host name.\nReturns: its IPv4 and IPv6 addresses, alias (CNAME), name servers (NS) and mail servers (MX), and whether public DNS services agree.\nUse when the user asks where a domain points, whether a DNS change has arrived, or why a name leads nowhere. Do not use for SPF, DKIM or DMARC (use check_email_dns) or for the history of the records.\nBehavior: asks public DNS services now. The website itself is not opened.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The domain name, for example example.com. A whole web address works too: its host name is used.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Look up DNS records"
+    }
+  },
+  {
+    "name": "check_email_dns",
+    "title": "Check SPF, DKIM and DMARC",
+    "description": "Check the DNS records that protect the e-mail of a domain.\nReturns: DMARC and its policy, SPF, the mail servers (MX), DKIM under the selector names that are commonly used, MTA-STS, TLS reporting and BIMI.\nUse when the user asks why their e-mail lands in spam, whether others can send e-mail in their name, or whether SPF, DKIM or DMARC are set up. Do not use to find out whether a mailbox exists or to send a message.\nBehavior: reads public DNS records only. No mail server is contacted.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The domain name, for example example.com. A whole web address works too: its host name is used.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Check SPF, DKIM and DMARC"
+    }
+  },
+  {
+    "name": "check_search_visibility",
+    "title": "May search engines show this page?",
+    "description": "Check whether search engines may show a web page.\nReturns: noindex settings in the page and in its HTTP header, whether robots.txt keeps search engines out of the address, the canonical address, redirects, and whether the page answers.\nUse when the user asks why a page is not on Google or whether it can be indexed. Do not use for rankings, for what Google has indexed (no search engine is asked) or for sitemaps (they are not read).\nBehavior: one live check of the given page from one server, up to 15 seconds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The public web address to check, for example example.com or https://example.com/shop. Whatever follows a question mark is left out.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "May search engines show this page?"
+    }
+  },
+  {
+    "name": "check_security_headers",
+    "title": "Check security headers",
+    "description": "Read the security headers that a public web page sends.\nReturns: the values of Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy and the cross-origin headers, and which of them are missing or weak.\nUse when the user asks about the security headers of a site or how to repair them. Do not use as a security test: it looks for no vulnerabilities and no malware.\nBehavior: one live request for the given page from one server, up to 15 seconds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "type": "string",
+          "title": "Web address",
+          "description": "The public web address to check, for example example.com or https://example.com/shop. Whatever follows a question mark is left out.",
+          "maxLength": 600
+        }
+      },
+      "additionalProperties": false,
+      "required": [
+        "url"
+      ]
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Check security headers"
+    }
+  }
+]
